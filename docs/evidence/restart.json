@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "scope": "Actual API container restart; same PostgreSQL session",
+  "session_id": "0a5f38a3-8124-4120-aaee-1372d8645934",
+  "revision": 3,
+  "score": 1
+}

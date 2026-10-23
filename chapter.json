@@ -1,0 +1,101 @@
+{
+  "number": 4,
+  "slug": "agent-state",
+  "title": "State, Context, and Execution Control",
+  "goal": "Persist a practice session, pause/resume it, and prevent stale or duplicate grading.",
+  "port": 8283,
+  "knowledge": {
+    "about": "Chapter 4: State, Context, and Execution Control. Persist a practice session, pause/resume it, and prevent stale or duplicate grading. Original v1.1 starter corpus, single-user local lab, independent review pending, no real-device writes.",
+    "concept": "Persist a practice session, pause/resume it, and prevent stale or duplicate grading. Inspect the Chapter lab, change one input, then explain the failure.",
+    "patterns": "Persist a practice session, pause/resume it, and prevent stale or duplicate grading. Keep deterministic checks outside model authority. The common three-policy comparison remains available as a baseline.",
+    "code": "chapter_features.py implements this chapter's endpoints and contracts. core.py emits actual boundary events; network_math.py is shared pure arithmetic. The agent and MCP server remain separate modules and containers.",
+    "formulas": "Work must stay within admitted budgets. State revisions increment once per accepted command; selection uses hard eligibility, not invented scores.",
+    "architecture": "React -> typed API -> PostgreSQL session and command journal. The row is locked; an optimistic revision guards updates. Replaying an identical key returns the recorded response; a changed payload conflicts. The common agent/MCP path remains available for evidence comparisons. Session identifiers are not authentication."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Where is durable session state kept?",
+      "options": [
+        "PostgreSQL",
+        "Only React state",
+        "Only an LLM prompt",
+        "Only CSS"
+      ],
+      "correct": 0,
+      "explanation": "PostgreSQL."
+    },
+    {
+      "id": "q2",
+      "question": "What should a stale revision produce?",
+      "options": [
+        "A second grade",
+        "An explicit conflict",
+        "A silent overwrite",
+        "A new learner identity"
+      ],
+      "correct": 1,
+      "explanation": "An explicit conflict."
+    },
+    {
+      "id": "q3",
+      "question": "What does retrying an identical command key do?",
+      "options": [
+        "Increments the score again",
+        "Changes the lesson",
+        "Returns its recorded response without regrading",
+        "Disables validation"
+      ],
+      "correct": 2,
+      "explanation": "Returns its recorded response without regrading."
+    },
+    {
+      "id": "q4",
+      "question": "Can the same key be reused with a different payload?",
+      "options": [
+        "Always",
+        "Only after refresh",
+        "Only after a wrong answer",
+        "No, it conflicts"
+      ],
+      "correct": 3,
+      "explanation": "No, it conflicts."
+    },
+    {
+      "id": "q5",
+      "question": "What is allowed while a session is paused?",
+      "options": [
+        "Any write",
+        "Resume, not grading another answer",
+        "An unbounded model call",
+        "Automatic completion"
+      ],
+      "correct": 1,
+      "explanation": "Resume, not grading another answer."
+    },
+    {
+      "id": "q6",
+      "question": "Does a session UUID authenticate a learner?",
+      "options": [
+        "Yes",
+        "Only in React",
+        "No",
+        "Only in an API URL"
+      ],
+      "correct": 2,
+      "explanation": "No."
+    },
+    {
+      "id": "q7",
+      "question": "How is a lost acknowledgement handled?",
+      "options": [
+        "Retry the original command with its original key",
+        "Invent a new answer",
+        "Increment the revision locally",
+        "Assume failure"
+      ],
+      "correct": 0,
+      "explanation": "Retry the original command with its original key."
+    }
+  ]
+}

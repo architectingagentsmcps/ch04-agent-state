@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "chapter": 4,
+  "checks": [
+    "PostgreSQL concurrency: one accepted, one stale conflict",
+    "uncertain-ack retry did not grade twice",
+    "changed payload key conflict",
+    "paused session rejects grading",
+    "legal resume revision"
+  ],
+  "artifacts": {
+    "retained_session": {
+      "id": "0a5f38a3-8124-4120-aaee-1372d8645934",
+      "revision": 3,
+      "status": "active",
+      "cursor": 1,
+      "score": 1,
+      "total": 3,
+      "question": {
+        "id": "subnet",
+        "question": "How many ordinary host addresses fit in a /26?",
+        "options": [
+          "64",
+          "62",
+          "26",
+          "32"
+        ]
+      },
+      "last_feedback": "Correct. A VLAN is a logical Layer 2 broadcast domain.",
+      "replayed": false,
+      "corpus_sha256": "2bb16829b987dfd9f5f571b76f8106ae481c703ee6221ce69d867e18cc58e21a",
+      "question_set_sha256": "e59d249a2ac46e5e52ab98e6ff3a2c43e9f9b2a2b0545c854c8c0e61ecde41e6"
+    }
+  },
+  "scope": "Real deterministic author-machine Compose rehearsal, not production qualification"
+}
